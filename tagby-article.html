@@ -3328,7 +3328,7 @@ if(location.hash.includes("figmacapture")){
           ;[...dbArticles].reverse().forEach(function(a) {
             const card = document.createElement('a')
             card.href = 'article-view.html?slug=' + a.slug
-            card.className = 'magazine-card group bg-gray-900 rounded-2xl overflow-hidden hover:bg-gray-800 transition-all duration-300 cursor-pointer block'
+            card.className = 'magazine-card group bg-gray-900 rounded-2xl overflow-hidden hover:bg-gray-800 transition-all duration-300 cursor-pointer flex flex-col'
             card.dataset.category = a.category
             card.dataset.tags = (a.tags || []).join(" ")
             const dateStr = a.date ? a.date.slice(2).replace(/-/g, '. ') + '.' : ''
@@ -3341,14 +3341,18 @@ if(location.hash.includes("figmacapture")){
             const imgHtml = a.cover
               ? '<img src="' + esc(thumbSrc) + '" data-full="' + esc(coverNoFrag) + '" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" decoding="async" alt="' + esc(a.title) + '" style="width:100%;height:100%;object-fit:cover;object-position:' + coverObjPos + ';" loading="lazy">'
               : '<div style="width:100%;height:100%;background:linear-gradient(135deg,#0c1f5e,#1a4db8);display:flex;align-items:center;justify-content:center;"><span style="color:rgba(255,255,255,0.3);font-size:12px;">TAGby</span></div>'
-            card.innerHTML = '<div class="aspect-[4/3]" style="overflow:hidden;background:#111;">' + imgHtml + '</div>'
-              + '<div class="p-6">'
+            card.innerHTML = '<div class="aspect-[4/3]" style="overflow:hidden;background:#111;flex-shrink:0;">' + imgHtml + '</div>'
+              + '<div class="p-6" style="display:flex;flex-direction:column;flex:1;">'
+              + '<div style="flex:1;">'
               + '<h3 class="text-lg font-bold mb-1 text-white group-hover:text-[#0078F0] transition-colors line-clamp-2">' + esc(a.title) + '</h3>'
-              + (a.subtitle ? '<p class="text-xs text-gray-500 mb-3 line-clamp-2">' + esc(a.subtitle) + '</p>' : '')
+              + (a.subtitle ? '<p class="text-xs text-gray-500 line-clamp-2">' + esc(a.subtitle) + '</p>' : '')
+              + '</div>'
+              + '<div style="margin-top:16px;">'
               + '<p class="text-sm text-gray-500 mb-2">' + dateStr + '</p>'
               + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">'
               + '<p class="text-sm text-gray-400">' + esc(CAT_SHORT[a.category] || a.category) + '</p>'
               + (a.author_name ? '<p class="text-xs text-gray-500" style="white-space:nowrap;">작성자: ' + esc(a.author_name) + '</p>' : '')
+              + '</div>'
               + '</div>'
               + '</div>'
             grid.prepend(card)
