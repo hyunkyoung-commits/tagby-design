@@ -43,8 +43,17 @@
     .article-content ol{list-style:decimal;padding-left:1.5rem;margin-bottom:1.5rem;}
     .article-content ol li{margin-bottom:0.5rem;}
     .article-content blockquote{border-left:3px solid #0078F0;padding-left:1.2rem;margin:1.5rem 0;color:#9CA3AF;}
-    /* 카드뉴스 캡션의 blockquote는 콜아웃 박스 스타일 (admin-article.html 캡션 에디터와 동일) */
-    #artBody.caption-mode blockquote{border-left:3px solid #0078F0;background:rgba(0,120,240,0.08);border-radius:8px;padding:0.9rem 1.2rem;color:#ccc;font-style:normal;margin:1.5rem 0;}
+    /* 카드뉴스 캡션 — 각 h3 섹션을 카드 박스로 렌더링 */
+    #artBody.caption-mode{padding:0;}
+    .caption-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:1.4rem 1.6rem;margin-bottom:1rem;}
+    .caption-card h3,.caption-card h2{font-size:0.95rem;font-weight:700;color:#0078F0;margin:0 0 0.75rem;line-height:1.5;}
+    .caption-card p{font-size:0.9rem;color:#ccc;line-height:1.75;margin:0 0 0.5rem;}
+    .caption-card p:last-child{margin-bottom:0;}
+    .caption-card strong{color:#fff;}
+    .caption-card blockquote{border-left:3px solid #0078F0;background:rgba(0,120,240,0.08);border-radius:8px;padding:0.75rem 1rem;color:#ccc;font-style:normal;margin:0.75rem 0;}
+    /* h3 없이 시작하는 단락 묶음 */
+    .caption-intro{margin-bottom:1rem;}
+    .caption-intro p{font-size:0.9rem;color:#ccc;line-height:1.75;margin:0 0 0.5rem;}
     .article-content a{color:#0078F0;text-decoration:underline;}
     .article-content img{max-width:100%;border-radius:8px;margin:1.5rem 0;}
     .article-content img[width]{display:block;margin-left:auto;margin-right:auto;}
@@ -186,6 +195,35 @@
   </div>
 
 <script>
+// ── 카드뉴스 캡션 카드 변환 ──────────────────────────────────
+function wrapCaptionCards(container) {
+  var nodes = Array.from(container.childNodes)
+  container.innerHTML = ''
+  var card = null
+  var intro = null
+  nodes.forEach(function(node) {
+    var tag = node.nodeName && node.nodeName.toLowerCase()
+    if (tag === 'h2' || tag === 'h3') {
+      card = document.createElement('div')
+      card.className = 'caption-card'
+      card.appendChild(node)
+      container.appendChild(card)
+      intro = null
+    } else if (node.nodeType === 3 && !node.textContent.trim()) {
+      // 빈 텍스트 노드 무시
+    } else if (card) {
+      card.appendChild(node)
+    } else {
+      if (!intro) {
+        intro = document.createElement('div')
+        intro.className = 'caption-intro'
+        container.appendChild(intro)
+      }
+      intro.appendChild(node)
+    }
+  })
+}
+
 // ── 캐러셀 상태 ───────────────────────────────────────────────
 var carouselIndex = 0
 var carouselTotal = 0
@@ -293,6 +331,7 @@ function renderArticle(a) {
     // 카드뉴스도 캡션(body_html)이 있으면 캐러셀 아래에 표시
     document.getElementById('artBody').classList.add('caption-mode')
     document.getElementById('artBody').innerHTML = a.body_html || ''
+    if (a.body_html) wrapCaptionCards(document.getElementById('artBody'))
   } else {
     // 텍스트 아티클
     if (a.cover_url) {
