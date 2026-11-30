@@ -36,12 +36,11 @@
     .lp-header.scrolled .logo-dark { display: block; }
 
     /* Hero */
-    .hero { position: relative; overflow: hidden; padding: 120px 24px 72px; text-align: left; color: #fff;
+    .hero { position: relative; overflow: hidden; overflow: clip; padding: 120px 24px 72px; text-align: left; color: #fff;
       background: radial-gradient(70% 60% at 50% 110%, rgba(37,99,235,0.55), transparent 70%), linear-gradient(135deg, #0A1628 0%, #0B1A33 55%, #0F1A22 100%); }
     .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 50% at 15% 20%, rgba(0,120,240,0.18), transparent 70%); pointer-events: none; }
     .hero > * { position: relative; }
-    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #CFE3FF; font-size: .8125rem; font-weight: 700; padding: .375rem .875rem; border-radius: 999px; letter-spacing: .02em; }
-    .hero .pre { color: #B9C7DC; font-size: 1.125rem; font-weight: 500; margin-top: 1.5rem; }
+    .hero .pre { color: #B9C7DC; font-size: 1.125rem; font-weight: 500; }
     .hero h1 { word-break: keep-all; font-size: clamp(1.7rem, 4.6vw, 3.125rem); font-weight: 900; line-height: 1.25; margin: .75rem 0 1rem; letter-spacing: -0.02em; color: #fff; }
     .hero h1 em { font-style: normal; color: #6FAEFF; }
     .hero p.lead { word-break: keep-all; color: #B9C7DC; font-size: 1.0625rem; line-height: 1.7; max-width: 520px; margin: 0; }
@@ -51,8 +50,6 @@
     .hero .hero-stats div { text-align: left; }
     .split-right { position: sticky; top: 96px; }
     .split-right .form-card { padding: 2rem; }
-    .form-title { font-size: 1.375rem; font-weight: 800; color: #fff; margin-bottom: .375rem; }
-    .form-sub { color: #B9C7DC; font-size: .9rem; margin-bottom: 1.125rem; }
     .split-right .form-group { margin-bottom: 1.125rem; }
     .split-right .choice > span { min-height: 46px; font-size: .8125rem; padding: .5rem .375rem; }
     .split-right .checkbox-section { margin-top: 1.25rem; padding-top: 1.25rem; }
@@ -78,12 +75,6 @@
     .btn-primary { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; padding: 1rem 2.25rem; border-radius: 12px; font-size: 1.0625rem; transition: all .25s; box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
     .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
 
-    /* Sections */
-    section { padding: 72px 24px; }
-    .wrap { max-width: 1040px; margin: 0 auto; }
-    .sec-label { color: var(--blue); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .75rem; }
-    .sec-title { word-break: keep-all; font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; }
-    .sec-desc { color: #666; margin-top: .75rem; line-height: 1.7; }
 
     .card { background: #fff; border-radius: 20px; padding: 1.75rem; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
     .card .icon { width: 44px; height: 44px; border-radius: 12px; background: #EBF5FF; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
@@ -93,9 +84,28 @@
     .step { position: relative; }
     .step .num { font-size: 2.5rem; font-weight: 900; color: rgba(0,120,240,0.18); line-height: 1; margin-bottom: .5rem; }
 
-    .pain-list li { display: flex; gap: .75rem; align-items: flex-start; background: #fff; border-radius: 14px; padding: 1rem 1.25rem; box-shadow: 0 2px 12px rgba(0,0,0,0.04); font-size: .9875rem; line-height: 1.55; }
-    .pain-list li::before { content: '✓'; color: var(--blue); font-weight: 900; flex-shrink: 0; }
 
+
+    /* 왼쪽 캐러셀 */
+    .split > * { min-width: 0; }
+    .carousel-viewport { overflow: hidden; touch-action: pan-y; cursor: grab; }
+    .carousel-track { display: flex; transition: transform .45s ease; }
+    .slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; justify-content: center; user-select: none; transition: opacity .45s; }
+    .slide[inert] { opacity: 0; }
+    .slide-label { color: #6FAEFF; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .75rem; }
+    .slide-title { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+    .pain-list { display: grid; gap: .625rem; margin-top: 1.5rem; }
+    .pain-list li { display: flex; gap: .75rem; align-items: flex-start; text-align: left; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: .8125rem 1.125rem; font-size: .9375rem; line-height: 1.55; color: #E3EBF7; word-break: keep-all; }
+    .pain-list li::before { content: '✓'; color: #6FAEFF; font-weight: 900; flex-shrink: 0; }
+    .carousel-nav { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+    .carousel-nav .arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: #fff; background: rgba(255,255,255,0.06); transition: background .2s, opacity .2s; }
+    .carousel-nav .arrow:hover:not(:disabled) { background: rgba(255,255,255,0.16); }
+    .carousel-nav .arrow:disabled { opacity: .3; cursor: default; }
+    .dots { display: flex; gap: .5rem; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.3); transition: all .3s; }
+    .dot.active { width: 24px; background: #6FAEFF; }
+    @media (max-width: 1023px) { .carousel-nav { justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
 
     /* Form */
     .form-card { background: #fff; border-radius: 24px; padding: 3rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
@@ -133,7 +143,6 @@
     .submit-btn { width: 100%; padding: 1.125rem 2rem; background: var(--blue); color: #fff; font-size: 1.0625rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; transition: all .25s; margin-top: 1.75rem; }
     .submit-btn:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
     .submit-btn:disabled { background: #C0C0C0; cursor: not-allowed; transform: none; box-shadow: none; }
-    .submit-note { text-align: center; font-size: .8125rem; color: #888; margin-top: .875rem; }
 
     .success-box { display: none; text-align: center; padding: 3rem 2rem; }
     .success-icon { width: 64px; height: 64px; background: #EBF5FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
@@ -157,19 +166,44 @@
   <div class="hero" id="top">
     <div class="split">
       <div class="split-left">
-        <span class="eyebrow">BRAND GROWTH · 무료 상담</span>
-        <p class="pre">혼자 점검하기 막막하다면?</p>
-        <h1>우리 브랜드의 <em>다음 성장 기회</em>,<br>태그바이와 함께 점검해보세요</h1>
-        <p class="lead">브랜드의 현재 상황과 고민을 남겨주세요. TAGby 담당자가 확인한 뒤 메일 또는 전화로 브랜드에 맞는 성장 전략을 상담해 드립니다.</p>
-        <div class="hero-stats">
-          <div><strong>1분</strong><span>간단한 신청서 작성</span></div>
-          <div><strong>0원</strong><span>비용·계약 조건 없음</span></div>
-          <div><strong>10+</strong><span>패션·리빙·교육 브랜드 운영</span></div>
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="상담 안내">
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <div class="slide" aria-label="1 / 2">
+            <p class="pre">혼자 점검하기 막막하다면?</p>
+            <h1>우리 브랜드의 <em>다음 성장 기회</em>,<br>태그바이와 함께 점검해보세요</h1>
+            <p class="lead">브랜드의 현재 상황과 고민을 남겨주세요. TAGby 담당자가 확인한 뒤 메일 또는 전화로 브랜드에 맞는 성장 전략을 상담해 드립니다.</p>
+            <div class="hero-stats">
+              <div><strong>1분</strong><span>간단한 신청서 작성</span></div>
+              <div><strong>0원</strong><span>비용·계약 조건 없음</span></div>
+              <div><strong>200+</strong><span>협업 브랜드</span></div>
+            </div>
+              </div>
+              <div class="slide" aria-label="2 / 2">
+                <p class="slide-label">CHECK</p>
+                <h2 class="slide-title">이런 고민, 하나라도 해당된다면<br>상담이 필요한 시점입니다</h2>
+                <ul class="pain-list">
+                  <li>광고비는 늘렸는데 매출(ROAS)은 그대로거나 오히려 떨어졌다</li>
+                  <li>소재를 계속 바꿔도 CTR·전환율이 좀처럼 오르지 않는다</li>
+                  <li>Meta·네이버·구글 중 어디에 예산을 더 써야 할지 판단이 어렵다</li>
+                  <li>대행사 리포트를 받고 있지만 "그래서 뭘 바꿔야 하는지" 모르겠다</li>
+                  <li>랜딩페이지 이탈률이 높은데 원인을 모르겠다</li>
+                  <li>인플루언서·콘텐츠 마케팅을 시작하고 싶은데 기준이 없다</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="arrow" data-dir="-1" aria-label="이전 보기">←</button>
+            <div class="dots">
+              <button type="button" class="dot" data-index="0" aria-label="1번째 보기"></button>
+              <button type="button" class="dot" data-index="1" aria-label="2번째 보기"></button>
+            </div>
+            <button type="button" class="arrow" data-dir="1" aria-label="다음 보기">→</button>
+          </div>
         </div>
       </div>
       <div class="split-right" id="apply">
-        <p class="form-title">무료 성장 전략 상담 신청</p>
-        <p class="form-sub">1분이면 충분합니다. 광고 계정 접근 권한은 필요 없습니다.</p>
       <div class="form-card">
         <div id="successBox" class="success-box">
           <div class="success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0078F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
@@ -266,28 +300,11 @@
           </div>
 
           <button type="submit" class="submit-btn" id="submitBtn">무료 성장 전략 상담받기 →</button>
-          <p class="submit-note">비용이 발생하지 않으며, 계약을 전제로 하지 않습니다.</p>
         </form>
       </div>
       </div>
     </div>
   </div>
-
-  <!-- 이런 고민이 있다면 -->
-  <section>
-    <div class="wrap">
-      <p class="sec-label">CHECK</p>
-      <h2 class="sec-title">이런 고민, 하나라도 해당된다면<br>상담이 필요한 시점입니다</h2>
-      <ul class="pain-list grid md:grid-cols-2 gap-3 mt-8">
-        <li>광고비는 늘렸는데 매출(ROAS)은 그대로거나 오히려 떨어졌다</li>
-        <li>소재를 계속 바꿔도 CTR·전환율이 좀처럼 오르지 않는다</li>
-        <li>Meta·네이버·구글 중 어디에 예산을 더 써야 할지 판단이 어렵다</li>
-        <li>대행사 리포트를 받고 있지만 "그래서 뭘 바꿔야 하는지" 모르겠다</li>
-        <li>랜딩페이지 이탈률이 높은데 원인을 모르겠다</li>
-        <li>인플루언서·콘텐츠 마케팅을 시작하고 싶은데 기준이 없다</li>
-      </ul>
-    </div>
-  </section>
 
 
 
@@ -421,6 +438,39 @@
     });
     form.querySelectorAll('[name="budgetRange"]').forEach(r => r.addEventListener('change', () => setErr(document.getElementById('budgetGrid'), 'budgetRangeError', false)));
     form.querySelectorAll('[name="areas"]').forEach(c => c.addEventListener('change', () => setErr(document.getElementById('areaGrid'), 'areasError', false)));
+
+    // 왼쪽 캐러셀: 화살표 · 점 · 스와이프(드래그) · 방향키
+    (function () {
+      const root = document.getElementById('carousel');
+      const track = root.querySelector('.carousel-track');
+      const viewport = root.querySelector('.carousel-viewport');
+      const slides = [...root.querySelectorAll('.slide')];
+      const dots = [...root.querySelectorAll('.dot')];
+      const arrows = [...root.querySelectorAll('.arrow')];
+      let index = 0, startX = null;
+      function go(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        track.style.transform = `translateX(-${index * 100}%)`;
+        slides.forEach((el, n) => { el.inert = n !== index; });
+        dots.forEach((el, n) => { el.classList.toggle('active', n === index); el.setAttribute('aria-current', n === index); });
+        arrows[0].disabled = index === 0;
+        arrows[1].disabled = index === slides.length - 1;
+      }
+      arrows.forEach(b => b.addEventListener('click', () => go(index + Number(b.dataset.dir))));
+      dots.forEach(d => d.addEventListener('click', () => go(Number(d.dataset.index))));
+      viewport.addEventListener('pointerdown', e => { startX = e.clientX; viewport.setPointerCapture(e.pointerId); });
+      viewport.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const dx = e.clientX - startX; startX = null;
+        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+      });
+      viewport.addEventListener('pointercancel', () => { startX = null; });
+      root.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') go(index - 1);
+        if (e.key === 'ArrowRight') go(index + 1);
+      });
+      go(0);
+    })();
 
     // 헤더 그림자 + 모바일 하단 CTA (폼이 화면에 보이면 숨김)
     const applySec = document.getElementById('apply');
