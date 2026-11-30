@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 브랜드 무료 진단 받아보기 | TAGby 태그바이</title>
+  <meta name="description" content="광고 계정·소재·랜딩페이지를 TAGby 전문가가 무료로 진단해 드립니다. 신청 후 영업일 3일 이내 진단 리포트와 개선 제안을 받아보세요.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mkt.tagby.io/diagnosis.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="우리 브랜드 무료 진단 받아보기 | TAGby 태그바이">
+  <meta property="og:description" content="혼자 점검하기 막막하다면? 우리 브랜드의 다음 성장 기회, 태그바이와 함께 점검해보세요. 무료 진단 리포트를 보내드립니다.">
+  <meta property="og:url" content="https://mkt.tagby.io/diagnosis.html">
+  <meta property="og:image" content="https://mkt.tagby.io/images/logo/Thum.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D5675K11SP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-D5675K11SP');
+  </script>
+  <style>
+    :root { --blue: #0078F0; --blue-dark: #0062C8; --ink: #1A1A1A; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background-color: #F8F8F8; color: var(--ink); }
+
+    /* 상단 미니 헤더 (랜딩 전용 - 이탈 최소화를 위해 메뉴 없음) */
+    .lp-header { position: fixed; top: 0; width: 100%; z-index: 50; background: transparent; transition: background .3s, box-shadow .3s; }
+    .lp-header .logo-dark { display: none; }
+    .lp-header.scrolled { backdrop-filter: blur(12px); background: rgba(248,248,248,0.92); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .lp-header.scrolled .logo-light { display: none; }
+    .lp-header.scrolled .logo-dark { display: block; }
+    .lp-header .cta-mini { background: var(--blue); color: #fff; font-weight: 700; font-size: .875rem; padding: .625rem 1.25rem; border-radius: 999px; transition: background .2s; }
+    .lp-header .cta-mini:hover { background: var(--blue-dark); }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 150px 24px 84px; text-align: center; color: #fff;
+      background: radial-gradient(70% 60% at 50% 110%, rgba(37,99,235,0.55), transparent 70%), linear-gradient(135deg, #0A1628 0%, #0B1A33 55%, #0F1A22 100%); }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 50% at 15% 20%, rgba(0,120,240,0.18), transparent 70%); pointer-events: none; }
+    .hero > * { position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #CFE3FF; font-size: .8125rem; font-weight: 700; padding: .375rem .875rem; border-radius: 999px; letter-spacing: .02em; }
+    .hero .pre { color: #B9C7DC; font-size: 1.125rem; font-weight: 500; margin-top: 1.5rem; }
+    .hero h1 { word-break: keep-all; font-size: clamp(1.7rem, 4.6vw, 3.125rem); font-weight: 900; line-height: 1.25; margin: .75rem 0 1rem; letter-spacing: -0.02em; color: #fff; }
+    .hero h1 em { font-style: normal; color: #6FAEFF; }
+    .hero p.lead { word-break: keep-all; color: #B9C7DC; font-size: 1.0625rem; line-height: 1.7; max-width: 580px; margin: 0 auto; }
+    .hero .hero-stats strong { color: #fff; }
+    .hero .hero-stats span { color: #93A4BE; }
+    .hero .btn-primary { background: #2F6BFF; box-shadow: 0 10px 30px rgba(47,107,255,0.35); }
+    .hero .btn-primary:hover { background: #1F5BEF; }
+    .hero-stats { display: flex; justify-content: center; gap: 2.5rem; margin-top: 2.25rem; flex-wrap: wrap; }
+    .hero-stats div { text-align: center; }
+    .hero-stats strong { display: block; font-size: 1.75rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+    .hero-stats span { font-size: .8125rem; color: #777; }
+
+    .btn-primary { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; padding: 1rem 2.25rem; border-radius: 12px; font-size: 1.0625rem; transition: all .25s; box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 72px 24px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .sec-label { color: var(--blue); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .75rem; }
+    .sec-title { word-break: keep-all; font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; }
+    .sec-desc { color: #666; margin-top: .75rem; line-height: 1.7; }
+
+    .card { background: #fff; border-radius: 20px; padding: 1.75rem; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+    .card .icon { width: 44px; height: 44px; border-radius: 12px; background: #EBF5FF; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .card h3 { font-weight: 800; font-size: 1.0625rem; margin-bottom: .5rem; }
+    .card p { color: #666; font-size: .9375rem; line-height: 1.65; }
+
+    .step { position: relative; }
+    .step .num { font-size: 2.5rem; font-weight: 900; color: rgba(0,120,240,0.18); line-height: 1; margin-bottom: .5rem; }
+
+    .pain-list li { display: flex; gap: .75rem; align-items: flex-start; background: #fff; border-radius: 14px; padding: 1rem 1.25rem; box-shadow: 0 2px 12px rgba(0,0,0,0.04); font-size: .9875rem; line-height: 1.55; }
+    .pain-list li::before { content: '✓'; color: var(--blue); font-weight: 900; flex-shrink: 0; }
+
+    .logo-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.75rem; color: #9A9A9A; font-weight: 700; font-size: .9375rem; letter-spacing: .02em; }
+
+    /* Form */
+    .form-card { background: #fff; border-radius: 24px; padding: 3rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+    @media (max-width: 640px) { .form-card { padding: 2rem 1.25rem; } }
+    .form-label { font-size: .9375rem; font-weight: 600; color: var(--ink); margin-bottom: .625rem; display: block; }
+    .form-label .req { color: var(--blue); }
+    .form-hint { font-size: .8125rem; font-weight: 400; color: #888; }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: .875rem 1.125rem; border: 1.5px solid #E0E0E0; border-radius: 10px; font-size: .9375rem; color: var(--ink); font-family: inherit; transition: border-color .2s, box-shadow .2s; background: #fff; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,120,240,0.1); }
+    .form-input::placeholder, .form-textarea::placeholder { color: #ADADAD; }
+    .form-textarea { min-height: 110px; resize: vertical; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-input.error, .form-textarea.error, .choice-grid.error .choice { border-color: #E53E3E; }
+    .error-msg { color: #E53E3E; font-size: .8125rem; margin-top: .375rem; display: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* 선택형 카드 (예산 구간 / 채널) */
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .625rem; }
+    @media (max-width: 640px) { .choice-grid { grid-template-columns: repeat(2, 1fr); } }
+    .choice { position: relative; display: block; cursor: pointer; }
+    .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+    .choice > span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: .625rem .5rem; border: 1.5px solid #E0E0E0; border-radius: 10px; font-size: .875rem; font-weight: 600; color: #444; background: #fff; transition: all .15s; line-height: 1.35; }
+    .choice:hover > span { border-color: #B8D8FA; }
+    .choice > span small { display: block; font-size: .72rem; margin-top: .125rem; }
+    .choice input:checked + span { border-color: var(--blue); background: #EBF5FF; color: var(--blue); box-shadow: 0 0 0 3px rgba(0,120,240,0.1); }
+    .choice input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .checkbox-section { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1.5px solid #F0F0F0; }
+    .checkbox-item { display: flex; align-items: flex-start; gap: .625rem; margin-bottom: 1rem; }
+    .checkbox-input { width: 20px; height: 20px; border: 1.5px solid #C0C0C0; border-radius: 5px; cursor: pointer; flex-shrink: 0; margin-top: 2px; accent-color: var(--blue); }
+    .checkbox-label { font-size: .9rem; color: #444; flex: 1; line-height: 1.55; }
+    .checkbox-link { color: var(--blue); text-decoration: underline; cursor: pointer; margin-left: .25rem; }
+
+    .submit-btn { width: 100%; padding: 1.125rem 2rem; background: var(--blue); color: #fff; font-size: 1.0625rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; transition: all .25s; margin-top: 1.75rem; }
+    .submit-btn:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
+    .submit-btn:disabled { background: #C0C0C0; cursor: not-allowed; transform: none; box-shadow: none; }
+    .submit-note { text-align: center; font-size: .8125rem; color: #888; margin-top: .875rem; }
+
+    .success-box { display: none; text-align: center; padding: 3rem 2rem; }
+    .success-icon { width: 64px; height: 64px; background: #EBF5FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+
+    /* FAQ */
+    details { background: #fff; border-radius: 14px; padding: 1.125rem 1.375rem; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+    details + details { margin-top: .625rem; }
+    summary { cursor: pointer; font-weight: 700; font-size: .9875rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--blue); font-weight: 800; font-size: 1.25rem; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: #666; font-size: .9375rem; line-height: 1.7; margin-top: .75rem; }
+
+    /* 모바일 하단 고정 CTA */
+    .sticky-cta { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid #ECECEC; z-index: 40; }
+    .sticky-cta a { display: block; text-align: center; background: var(--blue); color: #fff; font-weight: 700; padding: .9375rem; border-radius: 12px; }
+    @media (max-width: 768px) { .sticky-cta.show { display: block; } body { padding-bottom: 0; } }
+  </style>
+</head>
+<body>
+
+  <header class="lp-header" id="header">
+    <nav class="container mx-auto px-6 md:px-8 py-5 flex justify-between items-center">
+      <a href="/" class="hover:opacity-80 transition"><img src="images/logo/TAGby%20blue.png" alt="TAGby" class="h-7 md:h-8 logo-light" style="filter:brightness(0) invert(1);"><img src="images/logo/TAGby%20blue.png" alt="TAGby" class="h-7 md:h-8 logo-dark"></a>
+      <a href="#apply" class="cta-mini">브랜드 진단 받기</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="eyebrow">BRAND CHECK-UP · 100% 무료</span>
+    <p class="pre">혼자 점검하기 막막하다면?</p>
+    <h1>우리 브랜드의 <em>다음 성장 기회</em>,<br>태그바이와 함께 점검해보세요</h1>
+    <p class="lead">광고 계정 · 소재 · 랜딩페이지를 TAGby 퍼포먼스·크리에이티브 실무자가 직접 살펴보고, 바로 적용 가능한 개선안을 리포트로 보내드립니다.</p>
+    <div class="mt-9"><a href="#apply" class="btn-primary">우리 브랜드 진단 받아보기 →</a></div>
+    <div class="hero-stats">
+      <div><strong>3일</strong><span>영업일 기준 리포트 발송</span></div>
+      <div><strong>0원</strong><span>비용·계약 조건 없음</span></div>
+      <div><strong>10+</strong><span>패션·리빙·교육 브랜드 운영</span></div>
+    </div>
+  </div>
+
+  <!-- 이런 고민이 있다면 -->
+  <section>
+    <div class="wrap">
+      <p class="sec-label">CHECK</p>
+      <h2 class="sec-title">이런 고민, 하나라도 해당된다면<br>진단이 필요한 시점입니다</h2>
+      <ul class="pain-list grid md:grid-cols-2 gap-3 mt-8">
+        <li>광고비는 늘렸는데 매출(ROAS)은 그대로거나 오히려 떨어졌다</li>
+        <li>소재를 계속 바꿔도 CTR·전환율이 좀처럼 오르지 않는다</li>
+        <li>Meta·네이버·구글 중 어디에 예산을 더 써야 할지 판단이 어렵다</li>
+        <li>대행사 리포트를 받고 있지만 "그래서 뭘 바꿔야 하는지" 모르겠다</li>
+        <li>랜딩페이지 이탈률이 높은데 원인을 모르겠다</li>
+        <li>인플루언서·콘텐츠 마케팅을 시작하고 싶은데 기준이 없다</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 진단 항목 -->
+  <section style="background:#fff;">
+    <div class="wrap">
+      <p class="sec-label">WHAT YOU GET</p>
+      <h2 class="sec-title">브랜드 진단에서 함께 점검하는 3가지</h2>
+      <p class="sec-desc">단순 체크리스트가 아니라, 실제 운영 담당자가 계정과 소재를 보고 "왜"와 "어떻게"를 적어 드립니다.</p>
+      <div class="grid md:grid-cols-3 gap-5 mt-10">
+        <div class="card" style="background:#F8F8F8;box-shadow:none;">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0078F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <h3>① 광고 계정 효율 진단</h3>
+          <p>캠페인 구조, 타겟 세팅, 예산 배분, 입찰 전략을 점검하고 낭비되는 지출 구간을 찾아 드립니다.</p>
+        </div>
+        <div class="card" style="background:#F8F8F8;box-shadow:none;">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0078F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <h3>② 광고 소재 크리에이티브 진단</h3>
+          <p>현재 운영 소재의 후킹·메시지·포맷을 분석하고, 월 2,000건 이상 소재를 제작하는 디자인팀의 개선 방향을 제안합니다.</p>
+        </div>
+        <div class="card" style="background:#F8F8F8;box-shadow:none;">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0078F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M7 14h5"/></svg></div>
+          <h3>③ 랜딩페이지 전환 진단</h3>
+          <p>유입 후 이탈 포인트, 첫 화면 메시지, CTA 배치, 모바일 UX를 점검해 전환율 개선 포인트를 정리합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 진행 과정 -->
+  <section>
+    <div class="wrap">
+      <p class="sec-label">PROCESS</p>
+      <h2 class="sec-title">신청부터 리포트까지, 3단계</h2>
+      <div class="grid md:grid-cols-3 gap-5 mt-10">
+        <div class="card step"><div class="num">01</div><h3>신청서 작성 (1분)</h3><p>아래 폼에 브랜드 정보와 현재 상황을 간단히 적어 주세요. 광고 계정 접근 권한은 필요 없습니다.</p></div>
+        <div class="card step"><div class="num">02</div><h3>담당자 사전 확인</h3><p>영업일 1일 이내 담당자가 연락드려 진단 범위와 필요한 자료(소재·URL 등)를 확인합니다.</p></div>
+        <div class="card step"><div class="num">03</div><h3>진단 리포트 전달</h3><p>영업일 3일 이내 진단 리포트와 개선 제안을 전달드리고, 원하시면 30분 화상 설명을 진행합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 신뢰 -->
+  <section style="background:#fff;padding-top:56px;padding-bottom:56px;">
+    <div class="wrap text-center">
+      <p class="sec-label">TRUSTED BY</p>
+      <p class="text-gray-600 mb-6">패션·리빙·교육 분야 브랜드의 퍼포먼스·크리에이티브를 함께하고 있습니다</p>
+      <div class="logo-strip">
+        <span>SPAO</span><span>MIXXO</span><span>New Balance</span><span>SPAO KIDS</span><span>ROEM</span><span>EIDER</span><span>EBLIN</span><span>cocodor</span><span>emart</span><span>민병철유폰</span>
+      </div>
+      <a href="portfolio.html" class="inline-block mt-6 text-sm font-semibold" style="color:#0078F0;">포트폴리오 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 신청 폼 -->
+  <section id="apply">
+    <div class="wrap" style="max-width:720px;">
+      <div class="text-center mb-8">
+        <p class="sec-label">APPLY</p>
+        <h2 class="sec-title">우리 브랜드 진단 신청하기</h2>
+        <p class="sec-desc">작성하신 정보는 진단 및 상담 목적으로만 사용됩니다.</p>
+      </div>
+      <div class="form-card">
+        <div id="successBox" class="success-box">
+          <div class="success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0078F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">진단 신청이 접수되었습니다</h3>
+          <p class="text-gray-500 text-sm">영업일 1일 이내 담당자가 연락드리겠습니다.<br>진단 리포트는 영업일 3일 이내 전달드립니다.</p>
+          <a href="tagby-article.html" class="inline-block mt-8 px-8 py-3 rounded-full text-white font-semibold text-sm transition hover:opacity-85" style="background:#0078F0;">기다리는 동안 TAGby 아티클 보기</a>
+        </div>
+
+        <form id="diagnosisForm" novalidate>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">이름 <span class="req">*</span></label>
+              <input type="text" name="name" class="form-input" placeholder="홍길동" autocomplete="name">
+              <p class="error-msg" id="nameError">이름을 입력해주세요.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">연락처 <span class="req">*</span></label>
+              <input type="tel" name="phone" class="form-input" placeholder="010-0000-0000" autocomplete="tel">
+              <p class="error-msg" id="phoneError">연락처를 입력해주세요.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">이메일 <span class="req">*</span></label>
+              <input type="email" name="email" class="form-input" placeholder="name@company.com" autocomplete="email">
+              <p class="error-msg" id="emailError">올바른 이메일 주소를 입력해주세요.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">브랜드 / 회사명 <span class="req">*</span></label>
+              <input type="text" name="company" class="form-input" placeholder="브랜드명 또는 회사명" autocomplete="organization">
+              <p class="error-msg" id="companyError">브랜드 또는 회사명을 입력해주세요.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">브랜드 사이트 또는 광고 랜딩페이지 URL <span class="form-hint">(선택)</span></label>
+            <input type="url" name="website" class="form-input" placeholder="https://" autocomplete="url">
+          </div>
+
+          <!-- 월 광고 예산 구간 -->
+          <div class="form-group">
+            <label class="form-label">월 광고 예산 구간 <span class="req">*</span> <span class="form-hint">(매체비 기준)</span></label>
+            <div class="choice-grid" id="budgetGrid">
+              <label class="choice"><input type="radio" name="budgetRange" value="B1"><span>300만원 미만</span></label>
+              <label class="choice"><input type="radio" name="budgetRange" value="B2"><span>300만 ~ 1,000만원</span></label>
+              <label class="choice"><input type="radio" name="budgetRange" value="B3"><span>1,000만 ~ 3,000만원</span></label>
+              <label class="choice"><input type="radio" name="budgetRange" value="B4"><span>3,000만 ~ 5,000만원</span></label>
+              <label class="choice"><input type="radio" name="budgetRange" value="B5"><span>5,000만 ~ 1억원</span></label>
+              <label class="choice"><input type="radio" name="budgetRange" value="B6"><span>1억원 이상</span></label>
+            </div>
+            <p class="error-msg" id="budgetRangeError">예산 구간을 선택해주세요.</p>
+          </div>
+
+          <!-- 운영 채널 -->
+          <div class="form-group">
+            <label class="form-label">현재 운영 중인 광고 채널 <span class="form-hint">(복수 선택)</span></label>
+            <div class="choice-grid">
+              <label class="choice"><input type="checkbox" name="channels" value="Meta"><span style="flex-direction:column;"><span style="display:block;">Meta</span><small style="font-weight:500;color:#888;">인스타그램·페이스북</small></span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="네이버"><span style="flex-direction:column;"><span style="display:block;">네이버</span><small style="font-weight:500;color:#888;">GFA·SA·쇼핑</small></span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="구글/유튜브"><span>구글 / 유튜브</span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="카카오"><span>카카오</span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="틱톡"><span>틱톡</span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="없음"><span>아직 운영 전</span></label>
+            </div>
+          </div>
+
+          <!-- 진단 희망 영역 -->
+          <div class="form-group">
+            <label class="form-label">진단받고 싶은 영역 <span class="req">*</span> <span class="form-hint">(복수 선택)</span></label>
+            <div class="choice-grid" id="areaGrid">
+              <label class="choice"><input type="checkbox" name="areas" value="광고계정"><span>광고 계정 효율</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="소재"><span>광고 소재</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="랜딩페이지"><span>랜딩페이지 전환</span></label>
+            </div>
+            <p class="error-msg" id="areasError">진단 영역을 하나 이상 선택해주세요.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">현재 가장 큰 고민 <span class="form-hint">(선택)</span></label>
+            <textarea name="message" class="form-textarea" placeholder="예: 최근 3개월 ROAS가 계속 떨어지고 있어요 / 소재 제작 리소스가 부족해요 / 신규 채널 진입을 고민 중이에요"></textarea>
+          </div>
+
+          <div class="checkbox-section">
+            <div class="checkbox-item">
+              <input type="checkbox" id="ageCheck" class="checkbox-input">
+              <label for="ageCheck" class="checkbox-label">만 14세 이상입니다. <span style="color:#0078F0;">*</span></label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="privacyConsent" class="checkbox-input">
+              <label for="privacyConsent" class="checkbox-label">개인정보 수집·이용에 동의합니다. <span style="color:#0078F0;">*</span><a href="privacy-policy.html" target="_blank" class="checkbox-link">보기</a></label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="marketingConsent" class="checkbox-input">
+              <label for="marketingConsent" class="checkbox-label">마케팅 정보 수신에 동의합니다. <span style="color:#888;font-size:0.8rem;">(선택)</span><a href="marketing-consent.html" target="_blank" class="checkbox-link">보기</a></label>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">우리 브랜드 진단 받아보기 →</button>
+          <p class="submit-note">비용이 발생하지 않으며, 계약을 전제로 하지 않습니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:#fff;">
+    <div class="wrap" style="max-width:720px;">
+      <p class="sec-label">FAQ</p>
+      <h2 class="sec-title mb-8">자주 묻는 질문</h2>
+      <details><summary>정말 무료인가요? 나중에 비용이 청구되지 않나요?</summary><p>네, 진단과 리포트 제공은 전액 무료이며 계약을 전제로 하지 않습니다. 리포트를 받은 뒤 진행 여부는 전적으로 브랜드에서 결정하시면 됩니다.</p></details>
+      <details><summary>광고 계정 접근 권한을 꼭 줘야 하나요?</summary><p>필수는 아닙니다. 공개된 랜딩페이지와 소재만으로도 1차 진단이 가능하며, 더 정밀한 계정 진단을 원하실 경우에만 담당자 확인 후 읽기 권한을 요청드립니다.</p></details>
+      <details><summary>진단은 누가 진행하나요?</summary><p>TAGby 퍼포먼스마케팅팀과 디자인팀의 실제 운영 담당자가 직접 진행합니다. 영업 담당자가 아닌 실무자가 보기 때문에 바로 적용 가능한 수준의 제안을 드립니다.</p></details>
+      <details><summary>아직 광고를 시작하지 않은 브랜드도 신청할 수 있나요?</summary><p>가능합니다. 이 경우 채널 선택·예산 배분·초기 소재 방향에 대한 런칭 가이드 형태로 진단을 드립니다.</p></details>
+    </div>
+  </section>
+
+  <footer class="py-16 px-6 bg-white border-t" style="border-color:#E0E3E7;">
+    <div class="container mx-auto max-w-6xl">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div><img loading="lazy" src="images/logo/tagby-logo.png" alt="TAGby" style="height:32px;width:auto;"></div>
+        <div>
+          <h4 class="text-xs uppercase tracking-wider text-gray-400 mb-4">OFFICE</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">06193 서울특별시 강남구<br>테헤란로 418 다봉빌딩<br>11층 1106호</p>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-wider text-gray-400 mb-4">CONTACT</h4>
+          <p class="text-sm text-gray-600 mb-2">070-7500-2220</p>
+          <p class="text-sm text-gray-600">support@tagby.io</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta"><a href="#apply">우리 브랜드 진단 받아보기 →</a></div>
+
+  <script src="/article-attribution.js"></script>
+  <script>
+    // 문의하기(contact.html)와 동일한 Apps Script 엔드포인트 사용. formType으로 구분해 별도 시트에 적재.
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzo8JdU0IaHzPi3Nn_VWev_7URFF4yjUJC6JGbKdiUtlmaaLUZgOLJna--lPdUBgksR8w/exec';
+
+    // 예산 구간 코드 → 라벨 / DB 분류용 수치 범위(만원)
+    const BUDGET_RANGES = {
+      B1: { label: '300만원 미만',        min: 0,     max: 300 },
+      B2: { label: '300만~1,000만원',     min: 300,   max: 1000 },
+      B3: { label: '1,000만~3,000만원',   min: 1000,  max: 3000 },
+      B4: { label: '3,000만~5,000만원',   min: 3000,  max: 5000 },
+      B5: { label: '5,000만~1억원',       min: 5000,  max: 10000 },
+      B6: { label: '1억원 이상',          min: 10000, max: null }
+    };
+
+    const form = document.getElementById('diagnosisForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successBox = document.getElementById('successBox');
+
+    // UTM 파라미터 보존 (발표자료·광고 등 유입 경로 추적)
+    const qs = new URLSearchParams(location.search);
+    const utm = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
+    if (Object.keys(utm).length) sessionStorage.setItem('tagby_utm', JSON.stringify(utm));
+
+    function setErr(el, errId, bad) {
+      const err = document.getElementById(errId);
+      if (bad) { el.classList.add('error'); err.style.display = 'block'; }
+      else { el.classList.remove('error'); err.style.display = 'none'; }
+      return !bad;
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      let ok = true;
+
+      const name = form.querySelector('[name="name"]');
+      const phone = form.querySelector('[name="phone"]');
+      const email = form.querySelector('[name="email"]');
+      const company = form.querySelector('[name="company"]');
+      ok = setErr(name, 'nameError', !name.value.trim()) && ok;
+      ok = setErr(phone, 'phoneError', !phone.value.trim()) && ok;
+      ok = setErr(email, 'emailError', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
+      ok = setErr(company, 'companyError', !company.value.trim()) && ok;
+
+      const budgetRange = form.querySelector('[name="budgetRange"]:checked');
+      ok = setErr(document.getElementById('budgetGrid'), 'budgetRangeError', !budgetRange) && ok;
+
+      const areas = [...form.querySelectorAll('[name="areas"]:checked')].map(i => i.value);
+      ok = setErr(document.getElementById('areaGrid'), 'areasError', areas.length === 0) && ok;
+
+      if (!ok) { form.querySelector('.error')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (!document.getElementById('ageCheck').checked) { alert('만 14세 이상 확인이 필요합니다.'); return; }
+      if (!document.getElementById('privacyConsent').checked) { alert('개인정보 수집·이용에 동의해주세요.'); return; }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+
+      const range = BUDGET_RANGES[budgetRange.value];
+      const channels = [...form.querySelectorAll('[name="channels"]:checked')].map(i => i.value);
+      const savedUtm = JSON.parse(sessionStorage.getItem('tagby_utm') || '{}');
+
+      const payload = {
+        formType: 'diagnosis',                 // Apps Script에서 시트 분기용
+        name: name.value.trim(),
+        email: email.value.trim(),
+        phone: phone.value.trim(),
+        company: company.value.trim(),
+        website: form.querySelector('[name="website"]').value.trim(),
+        budgetRange: budgetRange.value,        // B1~B6 (DB 분류 키)
+        budgetLabel: range.label,
+        budgetMin: range.min,
+        budgetMax: range.max,
+        channels: channels.join(', '),
+        areas: areas.join(', '),
+        message: form.querySelector('[name="message"]').value.trim(),
+        marketingConsent: document.getElementById('marketingConsent').checked,
+        utmSource: savedUtm.utm_source || '',
+        utmMedium: savedUtm.utm_medium || '',
+        utmCampaign: savedUtm.utm_campaign || '',
+        utmContent: savedUtm.utm_content || '',
+        referrer: document.referrer || '',
+        pageUrl: location.href
+      };
+
+      // 아티클 유입 정보 (article-attribution.js)
+      const attr = (window.getArticleAttribution && window.getArticleAttribution()) || {};
+      payload.sourceArticle = attr.article || '';
+      payload.sourceVisitedAt = attr.visitedAt || '';
+      payload.sourceHistory = attr.history || '';
+
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'diagnosis_submit', { company: payload.company, budget_range: payload.budgetRange, areas: payload.areas });
+      }
+
+      try {
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+      } catch (err) { console.error('전송 오류:', err); }
+
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+      document.getElementById('stickyCta').classList.remove('show');
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    form.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+      input.addEventListener('input', function() { this.classList.remove('error'); const el = document.getElementById(this.name + 'Error'); if (el) el.style.display = 'none'; });
+    });
+    form.querySelectorAll('[name="budgetRange"]').forEach(r => r.addEventListener('change', () => setErr(document.getElementById('budgetGrid'), 'budgetRangeError', false)));
+    form.querySelectorAll('[name="areas"]').forEach(c => c.addEventListener('change', () => setErr(document.getElementById('areaGrid'), 'areasError', false)));
+
+    // 헤더 그림자 + 모바일 하단 CTA (폼이 화면에 보이면 숨김)
+    const applySec = document.getElementById('apply');
+    const sticky = document.getElementById('stickyCta');
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+      const r = applySec.getBoundingClientRect();
+      const formVisible = r.top < window.innerHeight * 0.6 && r.bottom > 0;
+      sticky.classList.toggle('show', window.scrollY > 400 && !formVisible && form.style.display !== 'none');
+    }, { passive: true });
+  </script>
+</body>
+</html>
