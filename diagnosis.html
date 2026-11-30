@@ -35,129 +35,155 @@
     .lp-header.scrolled .logo-light { display: none; }
     .lp-header.scrolled .logo-dark { display: block; }
 
-    /* Hero */
-    .hero { position: relative; overflow: hidden; overflow: clip; padding: 120px 24px 72px; text-align: left; color: #fff;
+    /* Hero: 한 화면 안에 좌(캐러셀) · 우(신청 폼) */
+    .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: 68px 24px 16px; color: #fff;
       background: radial-gradient(70% 60% at 50% 110%, rgba(37,99,235,0.55), transparent 70%), linear-gradient(135deg, #0A1628 0%, #0B1A33 55%, #0F1A22 100%); }
     .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 50% at 15% 20%, rgba(0,120,240,0.18), transparent 70%); pointer-events: none; }
-    .hero > * { position: relative; }
-    .hero .pre { color: #B9C7DC; font-size: 1.125rem; font-weight: 500; }
-    .hero h1 { word-break: keep-all; font-size: clamp(1.7rem, 4.6vw, 3.125rem); font-weight: 900; line-height: 1.25; margin: .75rem 0 1rem; letter-spacing: -0.02em; color: #fff; }
+    .split { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: center; }
+    .split > * { min-width: 0; }
+    .hero h1 { word-break: keep-all; font-size: clamp(1.7rem, 3.1vw, 2.75rem); font-weight: 700; line-height: 1.3; margin: 0 0 1rem; letter-spacing: -0.02em; color: #fff; }
     .hero h1 em { font-style: normal; color: #6FAEFF; }
-    .hero p.lead { word-break: keep-all; color: #B9C7DC; font-size: 1.0625rem; line-height: 1.7; max-width: 520px; margin: 0; }
-    .split { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: start; }
-    .split-left { padding-top: 1.5rem; position: sticky; top: 96px; }
-    .hero .hero-stats { justify-content: flex-start; gap: 2.25rem; margin-top: 2.25rem; }
-    .hero .hero-stats div { text-align: left; }
-    .split-right { position: sticky; top: 96px; }
-    .split-right .form-card { padding: 2rem; }
-    .split-right .form-group { margin-bottom: 1.125rem; }
-    .split-right .choice > span { min-height: 46px; font-size: .8125rem; padding: .5rem .375rem; }
-    .split-right .checkbox-section { margin-top: 1.25rem; padding-top: 1.25rem; }
-    .split-right .checkbox-item { margin-bottom: .625rem; }
-    .split-right .submit-btn { margin-top: 1.25rem; }
-    @media (max-width: 1023px) {
-      .split { grid-template-columns: 1fr; gap: 2.5rem; }
-      .split-left { text-align: center; padding-top: 0; position: static; }
-      .hero p.lead { margin: 0 auto; }
-      .hero .hero-stats { justify-content: center; }
-      .hero .hero-stats div { text-align: center; }
-      .split-right { position: static; }
-    }
-    .hero .hero-stats strong { color: #fff; }
-    .hero .hero-stats span { color: #93A4BE; }
-    .hero .btn-primary { background: #2F6BFF; box-shadow: 0 10px 30px rgba(47,107,255,0.35); }
-    .hero .btn-primary:hover { background: #1F5BEF; }
-    .hero-stats { display: flex; justify-content: center; gap: 2.5rem; margin-top: 2.25rem; flex-wrap: wrap; }
-    .hero-stats div { text-align: center; }
-    .hero-stats strong { display: block; font-size: 1.75rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
-    .hero-stats span { font-size: .8125rem; color: #777; }
-
-    .btn-primary { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; padding: 1rem 2.25rem; border-radius: 12px; font-size: 1.0625rem; transition: all .25s; box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
-    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
-
-
-    .card { background: #fff; border-radius: 20px; padding: 1.75rem; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
-    .card .icon { width: 44px; height: 44px; border-radius: 12px; background: #EBF5FF; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
-    .card h3 { font-weight: 800; font-size: 1.0625rem; margin-bottom: .5rem; }
-    .card p { color: #666; font-size: .9375rem; line-height: 1.65; }
-
-    .step { position: relative; }
-    .step .num { font-size: 2.5rem; font-weight: 900; color: rgba(0,120,240,0.18); line-height: 1; margin-bottom: .5rem; }
-
-
+    .hero p.lead { word-break: keep-all; color: #B9C7DC; font-size: 1.0625rem; line-height: 1.7; max-width: 480px; }
+    .hero .lead-next { display: block; text-wrap: balance; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 2.25rem; margin-top: 2.25rem; }
+    .hero-stats strong { display: block; font-size: 1.75rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    .hero-stats span { font-size: .8125rem; color: #93A4BE; }
 
     /* 왼쪽 캐러셀 */
-    .split > * { min-width: 0; }
     .carousel-viewport { overflow: hidden; touch-action: pan-y; cursor: grab; }
     .carousel-track { display: flex; transition: transform .45s ease; }
     .slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; justify-content: center; user-select: none; transition: opacity .45s; }
     .slide[inert] { opacity: 0; }
-    .slide-label { color: #6FAEFF; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .75rem; }
-    .slide-title { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
-    .pain-list { display: grid; gap: .625rem; margin-top: 1.5rem; }
-    .pain-list li { display: flex; gap: .75rem; align-items: flex-start; text-align: left; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: .8125rem 1.125rem; font-size: .9375rem; line-height: 1.55; color: #E3EBF7; word-break: keep-all; }
-    .pain-list li::before { content: '✓'; color: #6FAEFF; font-weight: 900; flex-shrink: 0; }
-    .carousel-nav { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+    .slide-label { color: #6FAEFF; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .5rem; }
+    .slide-title { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+    .slide-title em { font-style: normal; color: #6FAEFF; }
+    .pain-list { display: grid; gap: 1.125rem; margin-top: 1.75rem; }
+    .pain-list li { display: flex; gap: .75rem; align-items: flex-start; text-align: left; font-size: .9375rem; line-height: 1.55; color: #E3EBF7; word-break: keep-all; }
+    .pain-list li::before { content: '✓'; color: #6FAEFF; font-weight: 700; flex-shrink: 0; }
+    .carousel-nav { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
     .carousel-nav .arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: #fff; background: rgba(255,255,255,0.06); transition: background .2s, opacity .2s; }
     .carousel-nav .arrow:hover:not(:disabled) { background: rgba(255,255,255,0.16); }
     .carousel-nav .arrow:disabled { opacity: .3; cursor: default; }
     .dots { display: flex; gap: .5rem; }
     .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.3); transition: all .3s; }
     .dot.active { width: 24px; background: #6FAEFF; }
-    @media (max-width: 1023px) { .carousel-nav { justify-content: center; } }
-    @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
 
-    /* Form */
-    .form-card { background: #fff; border-radius: 24px; padding: 3rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
-    @media (max-width: 640px) { .form-card { padding: 2rem 1.25rem; } }
-    .form-label { font-size: .9375rem; font-weight: 600; color: var(--ink); margin-bottom: .625rem; display: block; }
+    /* 브랜드 로고 흐름 (1·3행: 오른쪽→왼쪽, 2행: 왼쪽→오른쪽) */
+    .logo-rows { --logo: 104px; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1.25rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .logo-row { overflow: hidden; height: var(--logo); }
+    .logo-track { display: flex; width: max-content; animation: logo-flow 40s linear infinite; }
+    .logo-row:nth-child(2) .logo-track { animation-direction: reverse; }
+    .logo-card { flex: 0 0 var(--logo); height: var(--logo); margin-right: .5rem; }
+    .logo-card img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: brightness(0) invert(1); opacity: .9; }
+    @keyframes logo-flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } .logo-track { animation: none; } }
+
+    /* 신청 폼: 4단계 캐러셀 */
+    .form-card { scroll-margin-top: 80px; background: #fff; color: var(--ink); border-radius: 20px; padding: 1.75rem 1.75rem 1.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); max-width: 560px; width: 100%; margin: 0 auto; }
+    .step-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .step-title { font-size: 1.125rem; font-weight: 700; }
+    .step-count { font-size: .8125rem; font-weight: 600; color: var(--blue); }
+    .step-bar { height: 4px; background: #EEF1F5; border-radius: 999px; margin: .75rem 0 1.25rem; overflow: hidden; }
+    .step-bar i { display: block; height: 100%; width: 25%; background: var(--blue); border-radius: 999px; transition: width .4s ease; }
+    .step-viewport { overflow: hidden; margin: 0 -4px; }
+    .step-track { display: flex; transition: transform .4s ease; }
+    .fstep { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; padding: 0 4px 4px; border: 0; transition: opacity .4s; }
+    .fstep[inert] { opacity: 0; }
+
+    .fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: .75rem; }
+    .span-3 { grid-column: span 3; }
+    .span-6 { grid-column: span 6; }
+    .form-group { position: relative; margin-bottom: 1rem; }
+    .form-group.grow { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+    .form-label { font-size: .875rem; font-weight: 600; color: var(--ink); line-height: 1.25rem; margin-bottom: .4375rem; display: block; }
     .form-label .req { color: var(--blue); }
-    .form-hint { font-size: .8125rem; font-weight: 400; color: #888; }
-    .form-input, .form-textarea, .form-select { width: 100%; padding: .875rem 1.125rem; border: 1.5px solid #E0E0E0; border-radius: 10px; font-size: .9375rem; color: var(--ink); font-family: inherit; transition: border-color .2s, box-shadow .2s; background: #fff; }
-    .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,120,240,0.1); }
+    .form-hint { font-size: .75rem; font-weight: 400; color: #888; }
+    .form-input, .form-textarea { display: block; width: 100%; padding: 0 .875rem; height: 46px; border: 1.5px solid #E0E0E0; border-radius: 10px; font-size: .9375rem; color: var(--ink); font-family: inherit; background: #fff; transition: border-color .2s, box-shadow .2s; }
+    .form-textarea { flex: 1; height: auto; min-height: 140px; padding: .75rem .875rem; line-height: 1.6; resize: none; }
+    .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,120,240,0.1); }
     .form-input::placeholder, .form-textarea::placeholder { color: #ADADAD; }
-    .form-textarea { min-height: 110px; resize: vertical; }
-    .form-group { margin-bottom: 1.5rem; }
-    .form-input.error, .form-textarea.error, .choice-grid.error .choice { border-color: #E53E3E; }
-    .error-msg { color: #E53E3E; font-size: .8125rem; margin-top: .375rem; display: none; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .form-input.error, .choice-grid.error .choice > span { border-color: #E53E3E; }
+    /* 오류 문구는 라벨 줄 오른쪽에 표시해 폼 높이가 늘지 않게 함 */
+    .error-msg { position: absolute; top: 0; right: 0; line-height: 1.25rem; color: #E53E3E; font-size: .75rem; white-space: nowrap; display: none; }
+    .error-msg.inline { position: static; margin-top: .75rem; }
 
     /* 선택형 카드 (예산 구간 / 채널) */
-    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .625rem; }
-    @media (max-width: 640px) { .choice-grid { grid-template-columns: repeat(2, 1fr); } }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
     .choice { position: relative; display: block; cursor: pointer; }
     .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-    .choice > span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: .625rem .5rem; border: 1.5px solid #E0E0E0; border-radius: 10px; font-size: .875rem; font-weight: 600; color: #444; background: #fff; transition: all .15s; line-height: 1.35; }
+    .choice > span { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 44px; padding: .375rem .25rem; border: 1.5px solid #E0E0E0; border-radius: 10px; font-size: .8125rem; font-weight: 600; color: #444; background: #fff; line-height: 1.3; word-break: keep-all; transition: all .15s; }
     .choice:hover > span { border-color: #B8D8FA; }
-    .choice > span small { display: block; font-size: .72rem; margin-top: .125rem; }
-    .choice input:checked + span { border-color: var(--blue); background: #EBF5FF; color: var(--blue); box-shadow: 0 0 0 3px rgba(0,120,240,0.1); }
+    .choice input:checked + span { border-color: var(--blue); background: #EBF5FF; color: var(--blue); box-shadow: 0 0 0 2px rgba(0,120,240,0.1); }
     .choice input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-    .checkbox-section { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1.5px solid #F0F0F0; }
-    .checkbox-item { display: flex; align-items: flex-start; gap: .625rem; margin-bottom: 1rem; }
-    .checkbox-input { width: 20px; height: 20px; border: 1.5px solid #C0C0C0; border-radius: 5px; cursor: pointer; flex-shrink: 0; margin-top: 2px; accent-color: var(--blue); }
-    .checkbox-label { font-size: .9rem; color: #444; flex: 1; line-height: 1.55; }
+    /* 상담 영역 5개: 윗줄 3칸, 아랫줄 2칸을 꽉 채움 */
+    #areaGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #areaGrid .choice { grid-column: span 2; }
+    #areaGrid .choice:nth-child(n+4) { grid-column: span 3; }
+
+    .checkbox-section { display: grid; gap: 1.125rem; padding: 1.25rem; border: 1.5px solid #EEF1F5; border-radius: 12px; }
+    .checkbox-item { display: flex; align-items: flex-start; gap: .625rem; }
+    .checkbox-input { width: 20px; height: 20px; margin-top: 1px; cursor: pointer; flex-shrink: 0; accent-color: var(--blue); }
+    .checkbox-label { font-size: .9375rem; color: #444; line-height: 1.5; }
     .checkbox-link { color: var(--blue); text-decoration: underline; cursor: pointer; margin-left: .25rem; }
 
-    .submit-btn { width: 100%; padding: 1.125rem 2rem; background: var(--blue); color: #fff; font-size: 1.0625rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; transition: all .25s; margin-top: 1.75rem; }
-    .submit-btn:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
-    .submit-btn:disabled { background: #C0C0C0; cursor: not-allowed; transform: none; box-shadow: none; }
+    .step-nav { display: flex; gap: .625rem; margin-top: 1.25rem; }
+    .prev-btn { flex-shrink: 0; height: 50px; padding: 0 1.25rem; border: 1.5px solid #E0E0E0; border-radius: 10px; font-weight: 600; color: #555; background: #fff; }
+    .prev-btn:hover { border-color: #B8D8FA; }
+    .submit-btn { flex: 1; height: 50px; background: var(--blue); color: #fff; font-size: 1rem; font-weight: 700; border: none; border-radius: 10px; cursor: pointer; transition: all .25s; }
+    .submit-btn:hover { background: var(--blue-dark); box-shadow: 0 8px 24px rgba(0,120,240,0.25); }
+    .submit-btn:disabled { background: #C0C0C0; cursor: not-allowed; box-shadow: none; }
+    .prev-btn[hidden], .submit-btn[hidden] { display: none; }
 
-    .success-box { display: none; text-align: center; padding: 3rem 2rem; }
+    .success-box { display: none; text-align: center; padding: 3rem 1rem; }
     .success-icon { width: 64px; height: 64px; background: #EBF5FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+    @media (prefers-reduced-motion: reduce) { .step-track, .fstep { transition: none; } }
 
+    /* 높이가 낮은 노트북 화면 */
+    @media (min-width: 1024px) and (max-height: 720px) {
+      .hero { padding: 60px 24px 8px; }
+      .form-card { padding: 1.25rem 1.5rem 1rem; }
+      .step-bar { margin: .5rem 0 .875rem; }
+      .form-group { margin-bottom: .75rem; }
+      .form-input { height: 40px; }
+      .choice > span { min-height: 38px; }
+      .step-nav { margin-top: .875rem; }
+      .prev-btn, .submit-btn { height: 44px; }
+      .logo-rows { --logo: 88px; gap: .5rem; }
+      .pain-list { margin-top: 1.125rem; gap: .75rem; }
+      .carousel-nav { margin-top: 1rem; }
+    }
+
+    /* 태블릿·모바일: 위아래 배치 */
+    @media (max-width: 1023px) {
+      .hero { display: block; min-height: 0; padding: 96px 20px 40px; }
+      .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 680px; }
+      .slide { text-align: center; }
+      .hero p.lead { margin: 0 auto; }
+      .hero-stats { justify-content: center; }
+      .carousel-nav { justify-content: center; }
+      .logo-rows { --logo: 88px; }
+      .form-input, .form-textarea { font-size: 16px; }
+    }
+    @media (max-width: 640px) {
+      .form-card { padding: 1.25rem 1rem 1rem; }
+      .span-3 { grid-column: span 6; }
+      .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .channel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .checkbox-section { padding: 1rem .875rem; }
+    }
 
     /* 모바일 하단 고정 CTA */
     .sticky-cta { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid #ECECEC; z-index: 40; }
     .sticky-cta a { display: block; text-align: center; background: var(--blue); color: #fff; font-weight: 700; padding: .9375rem; border-radius: 12px; }
-    @media (max-width: 768px) { .sticky-cta.show { display: block; } body { padding-bottom: 0; } }
+    @media (max-width: 768px) { .sticky-cta.show { display: block; } }
   </style>
 </head>
 <body>
 
   <header class="lp-header" id="header">
-    <nav class="container mx-auto px-6 md:px-8 py-5 flex justify-between items-center">
+    <nav class="container mx-auto px-6 md:px-8 py-4 flex justify-between items-center">
       <a href="/" class="hover:opacity-80 transition"><img src="images/logo/TAGby%20blue.png" alt="TAGby" class="h-7 md:h-8 logo-light" style="filter:brightness(0) invert(1);"><img src="images/logo/TAGby%20blue.png" alt="TAGby" class="h-7 md:h-8 logo-dark"></a>
     </nav>
   </header>
@@ -169,17 +195,16 @@
         <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="상담 안내">
           <div class="carousel-viewport">
             <div class="carousel-track">
-              <div class="slide" aria-label="1 / 2">
-            <p class="pre">혼자 점검하기 막막하다면?</p>
+              <div class="slide" aria-label="1 / 3">
             <h1>우리 브랜드의 <em>다음 성장 기회</em>,<br>태그바이와 함께 점검해보세요</h1>
-            <p class="lead">브랜드의 현재 상황과 고민을 남겨주세요. TAGby 담당자가 확인한 뒤 메일 또는 전화로 브랜드에 맞는 성장 전략을 상담해 드립니다.</p>
+            <p class="lead">브랜드의 현재 상황과 고민을 남겨주세요.<span class="lead-next">TAGby 담당자가 확인한 뒤 메일 또는 전화로 브랜드에 맞는 성장 전략을 상담해 드립니다.</span></p>
             <div class="hero-stats">
               <div><strong>1분</strong><span>간단한 신청서 작성</span></div>
               <div><strong>0원</strong><span>비용·계약 조건 없음</span></div>
               <div><strong>200+</strong><span>협업 브랜드</span></div>
             </div>
               </div>
-              <div class="slide" aria-label="2 / 2">
+              <div class="slide" aria-label="2 / 3">
                 <p class="slide-label">CHECK</p>
                 <h2 class="slide-title">이런 고민, 하나라도 해당된다면<br>상담이 필요한 시점입니다</h2>
                 <ul class="pain-list">
@@ -191,6 +216,15 @@
                   <li>인플루언서·콘텐츠 마케팅을 시작하고 싶은데 기준이 없다</li>
                 </ul>
               </div>
+              <div class="slide" aria-label="3 / 3">
+                <p class="slide-label">PARTNERS</p>
+                <h2 class="slide-title"><em>태그바이</em>와<br>함께하는 브랜드</h2>
+                <div class="logo-rows" id="logoRows">
+                  <div class="logo-row"><div class="logo-track"></div></div>
+                  <div class="logo-row"><div class="logo-track"></div></div>
+                  <div class="logo-row"><div class="logo-track"></div></div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="carousel-nav">
@@ -198,6 +232,7 @@
             <div class="dots">
               <button type="button" class="dot" data-index="0" aria-label="1번째 보기"></button>
               <button type="button" class="dot" data-index="1" aria-label="2번째 보기"></button>
+              <button type="button" class="dot" data-index="2" aria-label="3번째 보기"></button>
             </div>
             <button type="button" class="arrow" data-dir="1" aria-label="다음 보기">→</button>
           </div>
@@ -213,35 +248,43 @@
         </div>
 
         <form id="diagnosisForm" novalidate>
-          <div class="grid-2">
-            <div class="form-group">
+          <div class="step-head">
+            <p class="step-title" id="stepTitle" aria-live="polite">기본 정보</p>
+            <span class="step-count" id="stepCount">1 / 4</span>
+          </div>
+          <div class="step-bar"><i id="stepBar"></i></div>
+          <div class="step-viewport">
+            <div class="step-track" id="stepTrack">
+              <fieldset class="fstep" data-title="기본 정보" aria-label="1 / 4 기본 정보">
+                <div class="fields">
+            <div class="form-group span-3">
               <label class="form-label">이름 <span class="req">*</span></label>
               <input type="text" name="name" class="form-input" placeholder="홍길동" autocomplete="name">
-              <p class="error-msg" id="nameError">이름을 입력해주세요.</p>
+              <p class="error-msg" id="nameError">필수 입력</p>
             </div>
-            <div class="form-group">
+            <div class="form-group span-3">
               <label class="form-label">연락처 <span class="req">*</span></label>
               <input type="tel" name="phone" class="form-input" placeholder="010-0000-0000" autocomplete="tel">
-              <p class="error-msg" id="phoneError">연락처를 입력해주세요.</p>
+              <p class="error-msg" id="phoneError">필수 입력</p>
             </div>
-            <div class="form-group">
+            <div class="form-group span-3">
               <label class="form-label">이메일 <span class="req">*</span></label>
               <input type="email" name="email" class="form-input" placeholder="name@company.com" autocomplete="email">
-              <p class="error-msg" id="emailError">올바른 이메일 주소를 입력해주세요.</p>
+              <p class="error-msg" id="emailError">형식 확인</p>
             </div>
-            <div class="form-group">
+            <div class="form-group span-3">
               <label class="form-label">브랜드 / 회사명 <span class="req">*</span></label>
               <input type="text" name="company" class="form-input" placeholder="브랜드명 또는 회사명" autocomplete="organization">
-              <p class="error-msg" id="companyError">브랜드 또는 회사명을 입력해주세요.</p>
+              <p class="error-msg" id="companyError">필수 입력</p>
+            </div>
+            <div class="form-group span-6">
+              <label class="form-label">브랜드 사이트 URL <span class="form-hint">(선택)</span></label>
+              <input type="url" name="website" class="form-input" placeholder="https://" autocomplete="url">
             </div>
           </div>
-
-          <div class="form-group">
-            <label class="form-label">브랜드 사이트 또는 광고 랜딩페이지 URL <span class="form-hint">(선택)</span></label>
-            <input type="url" name="website" class="form-input" placeholder="https://" autocomplete="url">
-          </div>
-
-          <!-- 월 광고 예산 구간 -->
+              </fieldset>
+              <fieldset class="fstep" data-title="광고 현황" aria-label="2 / 4 광고 현황">
+                <!-- 월 광고 예산 구간 -->
           <div class="form-group">
             <label class="form-label">월 광고 예산 구간 <span class="req">*</span> <span class="form-hint">(매체비 기준)</span></label>
             <div class="choice-grid" id="budgetGrid">
@@ -252,16 +295,16 @@
               <label class="choice"><input type="radio" name="budgetRange" value="B5"><span>5,000만 ~ 1억원</span></label>
               <label class="choice"><input type="radio" name="budgetRange" value="B6"><span>1억원 이상</span></label>
             </div>
-            <p class="error-msg" id="budgetRangeError">예산 구간을 선택해주세요.</p>
+            <p class="error-msg" id="budgetRangeError">구간을 선택해주세요</p>
           </div>
 
           <!-- 운영 채널 -->
           <div class="form-group">
             <label class="form-label">현재 운영 중인 광고 채널 <span class="form-hint">(복수 선택)</span></label>
-            <div class="choice-grid">
-              <label class="choice"><input type="checkbox" name="channels" value="Meta"><span style="flex-direction:column;"><span style="display:block;">Meta</span><small style="font-weight:500;color:#888;">인스타그램·페이스북</small></span></label>
-              <label class="choice"><input type="checkbox" name="channels" value="네이버"><span style="flex-direction:column;"><span style="display:block;">네이버</span><small style="font-weight:500;color:#888;">GFA·SA·쇼핑</small></span></label>
-              <label class="choice"><input type="checkbox" name="channels" value="구글/유튜브"><span>구글 / 유튜브</span></label>
+            <div class="choice-grid channel-grid">
+              <label class="choice"><input type="checkbox" name="channels" value="Meta"><span>Meta</span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="네이버"><span>네이버</span></label>
+              <label class="choice"><input type="checkbox" name="channels" value="구글/유튜브"><span>구글/유튜브</span></label>
               <label class="choice"><input type="checkbox" name="channels" value="카카오"><span>카카오</span></label>
               <label class="choice"><input type="checkbox" name="channels" value="틱톡"><span>틱톡</span></label>
               <label class="choice"><input type="checkbox" name="channels" value="없음"><span>아직 운영 전</span></label>
@@ -272,19 +315,23 @@
           <div class="form-group">
             <label class="form-label">상담받고 싶은 영역 <span class="req">*</span> <span class="form-hint">(복수 선택)</span></label>
             <div class="choice-grid" id="areaGrid">
+              <label class="choice"><input type="checkbox" name="areas" value="초기설계"><span>초기 광고 설계</span></label>
+              <label class="choice"><input type="checkbox" name="areas" value="매체선정"><span>광고 매체 선정</span></label>
               <label class="choice"><input type="checkbox" name="areas" value="광고계정"><span>광고 계정 효율</span></label>
               <label class="choice"><input type="checkbox" name="areas" value="소재"><span>광고 소재</span></label>
               <label class="choice"><input type="checkbox" name="areas" value="랜딩페이지"><span>랜딩페이지 전환</span></label>
             </div>
-            <p class="error-msg" id="areasError">상담 영역을 하나 이상 선택해주세요.</p>
+            <p class="error-msg" id="areasError">하나 이상 선택해주세요</p>
           </div>
-
-          <div class="form-group">
+              </fieldset>
+              <fieldset class="fstep" data-title="현재 고민" aria-label="3 / 4 현재 고민">
+                <div class="form-group grow">
             <label class="form-label">현재 가장 큰 고민 <span class="form-hint">(선택)</span></label>
             <textarea name="message" class="form-textarea" placeholder="예: 최근 3개월 ROAS가 계속 떨어지고 있어요 / 소재 제작 리소스가 부족해요 / 신규 채널 진입을 고민 중이에요"></textarea>
           </div>
-
-          <div class="checkbox-section">
+              </fieldset>
+              <fieldset class="fstep" data-title="약관 동의" aria-label="4 / 4 약관 동의">
+                <div class="checkbox-section">
             <div class="checkbox-item">
               <input type="checkbox" id="ageCheck" class="checkbox-input">
               <label for="ageCheck" class="checkbox-label">만 14세 이상입니다. <span style="color:#0078F0;">*</span></label>
@@ -298,8 +345,15 @@
               <label for="marketingConsent" class="checkbox-label">마케팅 정보 수신에 동의합니다. <span style="color:#888;font-size:0.8rem;">(선택)</span><a href="marketing-consent.html" target="_blank" class="checkbox-link">보기</a></label>
             </div>
           </div>
-
-          <button type="submit" class="submit-btn" id="submitBtn">무료 성장 전략 상담받기 →</button>
+          <p class="error-msg inline" id="consentError">필수 항목에 동의해주세요</p>
+              </fieldset>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="prev-btn" id="prevBtn">← 이전</button>
+            <button type="button" class="submit-btn" id="nextBtn">다음 →</button>
+            <button type="submit" class="submit-btn" id="submitBtn">무료 성장 전략 상담받기 →</button>
+          </div>
         </form>
       </div>
       </div>
@@ -360,28 +414,69 @@
       return !bad;
     }
 
+    const field = n => form.querySelector(`[name="${n}"]`);
+    const checkedValues = n => [...form.querySelectorAll(`[name="${n}"]:checked`)].map(i => i.value);
+
+    // 단계별 필수값 검사 (0: 기본 정보, 1: 광고 현황, 2: 고민(선택), 3: 동의)
+    function validateStep(i) {
+      let ok = true;
+      if (i === 0) {
+        ok = setErr(field('name'), 'nameError', !field('name').value.trim()) && ok;
+        ok = setErr(field('phone'), 'phoneError', !field('phone').value.trim()) && ok;
+        ok = setErr(field('email'), 'emailError', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email').value.trim())) && ok;
+        ok = setErr(field('company'), 'companyError', !field('company').value.trim()) && ok;
+      }
+      if (i === 1) {
+        ok = setErr(document.getElementById('budgetGrid'), 'budgetRangeError', !checkedValues('budgetRange').length) && ok;
+        ok = setErr(document.getElementById('areaGrid'), 'areasError', !checkedValues('areas').length) && ok;
+      }
+      if (i === 3) {
+        const agreed = document.getElementById('ageCheck').checked && document.getElementById('privacyConsent').checked;
+        document.getElementById('consentError').style.display = agreed ? 'none' : 'block';
+        ok = agreed;
+      }
+      return ok;
+    }
+
+    const steps = [...form.querySelectorAll('.fstep')];
+    const stepViewport = form.querySelector('.step-viewport');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let step = 0;
+    function showStep(i) {
+      step = Math.max(0, Math.min(steps.length - 1, i));
+      stepViewport.scrollLeft = 0;
+      document.getElementById('stepTrack').style.transform = `translateX(-${step * 100}%)`;
+      steps.forEach((el, n) => { el.inert = n !== step; });
+      document.getElementById('stepTitle').textContent = steps[step].dataset.title;
+      document.getElementById('stepCount').textContent = `${step + 1} / ${steps.length}`;
+      document.getElementById('stepBar').style.width = `${(step + 1) / steps.length * 100}%`;
+      const last = step === steps.length - 1;
+      prevBtn.hidden = step === 0;
+      nextBtn.hidden = last;
+      submitBtn.hidden = !last;
+      // 모바일에서 폼 상단이 헤더에 가려진 경우 단계 제목이 보이도록 이동
+      const card = form.closest('.form-card');
+      if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function goNext() { if (validateStep(step)) showStep(step + 1); }
+    prevBtn.addEventListener('click', () => showStep(step - 1));
+    nextBtn.addEventListener('click', goNext);
+    showStep(0);
+
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
-      let ok = true;
+      // 입력칸에서 Enter를 누른 경우: 마지막 단계 전에는 다음 단계로만 이동
+      if (step < steps.length - 1) { goNext(); return; }
+      const bad = steps.findIndex((_, i) => !validateStep(i));
+      if (bad !== -1) { showStep(bad); return; }
 
-      const name = form.querySelector('[name="name"]');
-      const phone = form.querySelector('[name="phone"]');
-      const email = form.querySelector('[name="email"]');
-      const company = form.querySelector('[name="company"]');
-      ok = setErr(name, 'nameError', !name.value.trim()) && ok;
-      ok = setErr(phone, 'phoneError', !phone.value.trim()) && ok;
-      ok = setErr(email, 'emailError', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
-      ok = setErr(company, 'companyError', !company.value.trim()) && ok;
-
+      const name = field('name');
+      const phone = field('phone');
+      const email = field('email');
+      const company = field('company');
       const budgetRange = form.querySelector('[name="budgetRange"]:checked');
-      ok = setErr(document.getElementById('budgetGrid'), 'budgetRangeError', !budgetRange) && ok;
-
-      const areas = [...form.querySelectorAll('[name="areas"]:checked')].map(i => i.value);
-      ok = setErr(document.getElementById('areaGrid'), 'areasError', areas.length === 0) && ok;
-
-      if (!ok) { form.querySelector('.error')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      if (!document.getElementById('ageCheck').checked) { alert('만 14세 이상 확인이 필요합니다.'); return; }
-      if (!document.getElementById('privacyConsent').checked) { alert('개인정보 수집·이용에 동의해주세요.'); return; }
+      const areas = checkedValues('areas');
 
       submitBtn.disabled = true;
       submitBtn.textContent = '전송 중...';
@@ -438,6 +533,9 @@
     });
     form.querySelectorAll('[name="budgetRange"]').forEach(r => r.addEventListener('change', () => setErr(document.getElementById('budgetGrid'), 'budgetRangeError', false)));
     form.querySelectorAll('[name="areas"]').forEach(c => c.addEventListener('change', () => setErr(document.getElementById('areaGrid'), 'areasError', false)));
+    ['ageCheck', 'privacyConsent'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+      if (document.getElementById('ageCheck').checked && document.getElementById('privacyConsent').checked) document.getElementById('consentError').style.display = 'none';
+    }));
 
     // 왼쪽 캐러셀: 화살표 · 점 · 스와이프(드래그) · 방향키
     (function () {
@@ -448,8 +546,34 @@
       const dots = [...root.querySelectorAll('.dot')];
       const arrows = [...root.querySelectorAll('.arrow')];
       let index = 0, startX = null;
+      // 브랜드 로고: 둘째 장에 도착하면 미리 불러옴 (첫 화면 로딩 부담 방지)
+      const LOGOS = ["이랜드", "스파오", "스파오키즈", "미쏘", "로엠", "클라비스", "뉴발란스", "에블린", "슈펜", "데상트", "살로몬", "킥더허들", "지쿤", "민병철유폰", "코코도르", "테라비코스", "3M", "AHC", "AK", "이마트", "CJ", "DB", "E1", "GS", "KFC", "KT", "LF몰", "LG", "MBC PLUS", "ASML", "아이더", "놀부보쌈", "농심", "니베아", "닥스", "대상"];
+      // 로고별 크기 보정: 심볼형이 글자형보다 커 보이지 않도록 실제 면적 기준으로 계산한 값
+      const LOGO_SCALE = {"이랜드": 1.07, "스파오": 0.77, "스파오키즈": 0.72, "미쏘": 0.89, "로엠": 1.02, "클라비스": 0.97, "뉴발란스": 0.75, "에블린": 0.99, "슈펜": 0.72, "데상트": 0.97, "살로몬": 0.96, "킥더허들": 0.98, "지쿤": 0.95, "민병철유폰": 0.8, "코코도르": 0.93, "테라비코스": 0.98, "3M": 0.62, "AHC": 0.79, "AK": 0.94, "이마트": 0.66, "CJ": 0.5, "DB": 0.66, "E1": 0.5, "GS": 0.53, "KFC": 0.7, "KT": 0.52, "LF몰": 0.85, "LG": 0.5, "MBC PLUS": 0.97, "ASML": 0.69, "놀부보쌈": 0.71, "농심": 0.66, "니베아": 0.83, "닥스": 0.76, "대상": 0.57};
+      let logosBuilt = false;
+      function buildLogos() {
+        if (logosBuilt) return;
+        logosBuilt = true;
+        const tracks = root.querySelectorAll('.logo-track');
+        const per = Math.ceil(LOGOS.length / tracks.length);
+        tracks.forEach((t, row) => {
+          const set = LOGOS.slice(row * per, (row + 1) * per);
+          // 끊김 없이 반복되도록 같은 묶음을 두 번 넣음
+          [...set, ...set].forEach((name, i) => {
+            const card = document.createElement('div');
+            card.className = 'logo-card';
+            const img = new Image();
+            img.src = 'images/logo/' + encodeURIComponent(name) + '.png';
+            img.alt = i < set.length ? name : '';
+            img.style.transform = `scale(${LOGO_SCALE[name] || 1})`;
+            card.appendChild(img);
+            t.appendChild(card);
+          });
+        });
+      }
       function go(i) {
         index = Math.max(0, Math.min(slides.length - 1, i));
+        if (index >= 1) buildLogos();
         track.style.transform = `translateX(-${index * 100}%)`;
         slides.forEach((el, n) => { el.inert = n !== index; });
         dots.forEach((el, n) => { el.classList.toggle('active', n === index); el.setAttribute('aria-current', n === index); });
