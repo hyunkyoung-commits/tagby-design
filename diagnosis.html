@@ -407,6 +407,26 @@
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
     if (Object.keys(utm).length) sessionStorage.setItem('tagby_utm', JSON.stringify(utm));
 
+    // 유입 기록: 같은 탭에서 같은 링크는 한 번만. 이름·연락처 없이 유입 경로만 전송
+    (function () {
+      if (location.hostname !== 'mkt.tagby.io') return;
+      const visit = {
+        formType: 'visit',
+        utmSource: qs.get('utm_source') || '',
+        utmMedium: qs.get('utm_medium') || '',
+        utmCampaign: qs.get('utm_campaign') || '',
+        utmContent: qs.get('utm_content') || '',
+        from: qs.get('from') || '',
+        referrer: document.referrer || ''
+      };
+      const key = 'tagby_visit_' + [visit.utmSource, visit.utmMedium, visit.utmContent, visit.from].join('|');
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+      } catch (e) {}
+      fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(visit) }).catch(() => {});
+    })();
+
     function setErr(el, errId, bad) {
       const err = document.getElementById(errId);
       if (bad) { el.classList.add('error'); err.style.display = 'block'; }
