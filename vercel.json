@@ -4,6 +4,11 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/2027cal",
+      "destination": "/article-view.html?slug=2027-marketing-calendar-1229&utm_source=instagram&utm_medium=social&utm_campaign=2027-marketing-calendar&utm_content=comment",
+      "permanent": false
     }
   ]
 }
